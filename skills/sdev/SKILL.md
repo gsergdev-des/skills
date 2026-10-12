@@ -1,6 +1,6 @@
 ---
 name: sdev
-description: Builds an app, site, bot, or feature end-to-end from a dictated idea — requirements, briefing, spec, tickets, subagents, review, acceptance — with a live dashboard, for users who expect a finished result without reviewing specs or code. Starts only on /sdev; a bare /sdev resumes an interrupted run. Plus: the run ends with a one-page explainer of the finished project (docs/about.html).
+description: Builds an app, site, bot, or feature end-to-end from a dictated idea — requirements, briefing, spec, tickets, subagents, review, acceptance — with a live dashboard, for users who expect a finished result without reviewing specs or code. Starts only on /sdev; a bare /sdev resumes an interrupted run. Ends with a one-page explainer of the finished project (docs/about.html).
 disable-model-invocation: true
 argument-hint: "[full|semi|interview|manual] [strict|deep] что нужно построить или путь к brief.md"
 metadata:

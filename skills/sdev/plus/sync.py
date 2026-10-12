@@ -80,7 +80,7 @@ def build(dst):
     patch(skill, "имя навыка", regex_once(r"^name: autopilot$", "name: " + NAME))
     patch(skill, "описание", regex_once(
         r"^(description: .*?)\s*$",
-        r"\1 Plus: the run ends with a one-page explainer of the finished project (docs/about.html)."))
+        r"\1 Ends with a one-page explainer of the finished project (docs/about.html)."))
     patch(skill, "заголовок и пометка Plus", once(
         "# Autopilot\n",
         "# Autopilot Plus\n\n"
@@ -137,6 +137,13 @@ def build(dst):
             md.write_text(new, encoding="utf-8", newline="\n")
             n += k
     applied.append("слэш-команда /%s: %d замен" % (NAME, n))
+
+    # Шапка SKILL.md должна читаться как YAML: в значении без кавычек нельзя «: » и « #»
+    head = skill.read_text(encoding="utf-8").split("---")[1]
+    for line in head.splitlines():
+        m = re.match(r"^([\w-]+):[ \t]+(.+)$", line)
+        if m and m.group(2)[0] not in "\"'|>" and re.search(r": | #", m.group(2)):
+            sys.exit("! SKILL.md: поле %s сломает YAML («: » или « #» без кавычек) — Plus не тронут" % m.group(1))
 
 
 def main():
