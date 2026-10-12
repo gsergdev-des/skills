@@ -1,0 +1,19 @@
+Собрано из: ~/.claude/skills/autopilot
+Версия оригинала: 2.1.0
+
+Применено:
+  + SKILL.md: имя навыка
+  + SKILL.md: описание
+  + SKILL.md: заголовок и пометка Plus
+  + SKILL.md: таблица этапов: 8 Final
+  + SKILL.md: список файлов: docs/about.html
+  + 8-final.md: шаг 2½: страница-пояснение
+  + 8-final.md: коммит: docs/about.html
+  + 8-final.md: отчёт: строка в «Где что лежит»
+  + 8-final.md: приземление: шаг 1
+  + 0-instruments.md: поиск skillDir
+  + 0-instruments.md: строка про новую версию
+  + слэш-команда /sdev: 5 замен
+
+Пропущено:
+  —
