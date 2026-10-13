@@ -1,5 +1,7 @@
 # Phase 5 — Repair, failure and amendments
 
+> **Plus — limits.** A repair, a retry or a fresh restart is a launch — a checkpoint first (`plus/limits.md`).
+
 Read only when a ticket comes back as anything other than a clean `DONE` — a `BLOCKING` finding, a red check, `BLOCKED`, `NEEDS_CONTEXT`, or a build that proved the plan wrong. Most tickets never open this file.
 
 Two counters, both capped at two: `repairs` (дозапросы) and `retries` (fresh restarts). Running out of either means the cut was wrong, and that belongs in the report, not in another attempt.

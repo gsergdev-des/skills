@@ -1,5 +1,7 @@
 # Phase 0 — Preflight
 
+> **Plus — limits.** Load `get_usage` and take the first reading here, for the opening block — `plus/limits.md` (in `skillDir`), read now and kept for the whole run.
+
 Configure the repo, pick the project memory, raise the instruments. Decide which case you are in **before** doing anything else — first match wins:
 
 | On disk | Case | What happens |

@@ -33,7 +33,7 @@ python3 .autopilot/ap.py init --slug telegram-repair-bot --title "Телегра
 
 It creates the run directory `<YYYY-MM-DD>-<slug>--wip/` with `tickets/` inside, writes `state.js` with all eight stages (`preflight` active), adds the run's row to `.autopilot/README.md` (writing the file on a new repo), puts `.autopilot/serve.*` into `.gitignore`, raises the server and prints its address. A finished run's `state.js` is archived into that run's directory first; an unfinished one means this is a resume, and `init` refuses (`phases/0-resume.md`).
 
-A line starting with **`↑`** means a newer Autopilot is out: put it into the opening block as it is — one line, not a question, never an update mid-run. In Plus, append to that line: «после обновления оригинала пересобери Plus: `python <skillDir>/plus/sync.py`».
+A line starting with **`↑`** means a newer Autopilot is out: put it into the opening block as it is — one line, not a question, never an update mid-run. In Plus, append to that line: «чтобы /sdev её получил, пересобери его — `<skillDir>/plus/README.md`, раздел «Обновление»».
 
 ## 3. Open it once, yourself
 

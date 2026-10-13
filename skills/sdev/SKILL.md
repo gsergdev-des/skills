@@ -9,7 +9,7 @@ metadata:
 
 # Autopilot Plus
 
-> **Plus.** This is Autopilot unchanged, with one addition: Phase 8 ends with a one-page explainer of the finished project, `docs/about.html`, written by a subagent and checked before landing. Its rules live in `plus/explainer.md`, read in Phase 8 where `phases/8-final.md` points to it. Rebuilt from the original by `plus/sync.py`.
+> **Plus.** This is Autopilot unchanged, with two additions. **The explainer:** Phase 8 ends with a one-page explainer of the finished project, `docs/about.html`, written by a subagent and checked before landing — `plus/explainer.md`, read where `phases/8-final.md` points to it. **The limit guard:** before every message that launches subagents, the plan limits are read and the launch either goes out or waits for the reset — `plus/limits.md`, read at preflight and kept for the whole run. Rebuilt from the original by `plus/sync.py`.
 
 Autopilot flies a dictated idea from words to a working project **in one dialogue**, without making the user approve each stage. Every rule it needs lives in `phases/` and `prompts/`; no other skill has to be installed.
 

@@ -13,7 +13,7 @@ On a resume inside Phase 8: a page with the marker that passes §3 is kept; othe
 
 ## 2. The explainer agent
 
-**One fresh subagent, on the session's model** — this is the one artifact of the run a person reads end to end, so it does not go to the cheaper model. Spawned once; a failed check in §3 goes back to the same agent by message, never to a new one.
+**One fresh subagent, on the cheaper model** — `model: "sonnet"` in Claude Code, like the memory and ADR agents: the page retells what the blind checker and the ADRs already established, and the run's budget belongs to the code. Spawned once; a failed check in §3 goes back to the same agent by message, never to a new one. Its launch is a checkpoint of the limit guard (`plus/limits.md`).
 
 | Receives | Never receives |
 |---|---|
@@ -81,7 +81,7 @@ Its brief:
 
 ## 3. Check it before it lands
 
-Not a review of the prose — five checks, each one command or one read. A failure goes back to the same agent in one message naming every failed check.
+Not a review of the prose — five checks, **all in one Bash call**: the four counts below, plus `sed -n '/id="status"/,/<\/section>/p' <путь>` for the fifth. A failure goes back to the same agent in one message naming every failed check.
 
 1. **Ours and finished** — `grep -c "autopilot-plus:about" <путь>` → 1, `grep -c "FILL" <путь>` → 0.
 2. **Nothing from outside** — `grep -ciE '(src|href)="(https?:)?//|@import|url\((https?:)?//' <путь>` → 0. A plain link the reader may click, such as the local address of the running project, is written as text, not as `href`.

@@ -84,10 +84,11 @@ def build(dst):
     patch(skill, "заголовок и пометка Plus", once(
         "# Autopilot\n",
         "# Autopilot Plus\n\n"
-        "> **Plus.** This is Autopilot unchanged, with one addition: Phase 8 ends with a one-page explainer of the "
-        "finished project, `docs/about.html`, written by a subagent and checked before landing. Its rules live in "
-        "`plus/explainer.md`, read in Phase 8 where `phases/8-final.md` points to it. Rebuilt from the original by "
-        "`plus/sync.py`.\n"))
+        "> **Plus.** This is Autopilot unchanged, with two additions. **The explainer:** Phase 8 ends with a one-page "
+        "explainer of the finished project, `docs/about.html`, written by a subagent and checked before landing — "
+        "`plus/explainer.md`, read where `phases/8-final.md` points to it. **The limit guard:** before every message "
+        "that launches subagents, the plan limits are read and the launch either goes out or waits for the reset — "
+        "`plus/limits.md`, read at preflight and kept for the whole run. Rebuilt from the original by `plus/sync.py`.\n"))
     patch(skill, "таблица этапов: 8 Final", once(
         "| 8 Final | `phases/8-final.md`, and `phases/9-memory.md` before spawning | blind acceptance, memory, progress file, report |",
         "| 8 Final | `phases/8-final.md`, and `phases/9-memory.md` before spawning, then `plus/explainer.md` | blind acceptance, memory, progress file, the one-page explainer, report |"),
@@ -117,6 +118,19 @@ def build(dst):
         "and the one-page explainer has passed its checks (`plus/explainer.md`)."),
         required=False)
 
+    # Защита лимитов: указатель под заголовком каждого этапа, который запускает субагентов
+    pointer = {
+        "0-preflight.md": "Load `get_usage` and take the first reading here, for the opening block — `plus/limits.md` "
+                          "(in `skillDir`), read now and kept for the whole run.",
+        "5-subagents.md": "Every launch below is a checkpoint — the reading rides in the message before it (`plus/limits.md`).",
+        "5-repair.md": "A repair, a retry or a fresh restart is a launch — a checkpoint first (`plus/limits.md`).",
+        "6-review.md": "Every review launch is a checkpoint — the reading rides in the message before it (`plus/limits.md`).",
+        "8-final.md": "The blind checker and the Phase 8 agents are launches — a checkpoint first (`plus/limits.md`).",
+    }
+    for name, text in pointer.items():
+        patch(dst / "phases" / name, "лимиты: указатель", regex_once(
+            r"\A(# [^\n]+\n)", r"\1\n> **Plus — limits.** " + text.replace("\\", "\\\\") + "\n", flags=0))
+
     # 0-instruments.md — skillDir должен указывать на Plus, а не на оригинал рядом
     patch(instruments, "поиск skillDir", once(
         "-name dashboard-template.html",
@@ -124,7 +138,7 @@ def build(dst):
     patch(instruments, "строка про новую версию", once(
         "one line, not a question, never an update mid-run.",
         "one line, not a question, never an update mid-run. In Plus, append to that line: "
-        "«после обновления оригинала пересобери Plus: `python <skillDir>/plus/sync.py`»."),
+        "«чтобы /%s её получил, пересобери его — `<skillDir>/plus/README.md`, раздел «Обновление»»." % NAME),
         required=False)
 
     # Слэш-команда во всех текстах: /autopilot → /<NAME> (пути вида .autopilot/ не трогаются)
