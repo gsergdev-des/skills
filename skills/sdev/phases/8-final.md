@@ -1,6 +1,6 @@
 # Phase 8 — Acceptance
 
-> **Plus — limits.** The blind checker and the Phase 8 agents are launches — a checkpoint first (`plus/limits.md`).
+> **Plus — limits.** The blind checker and the Phase 8 agents are launches — checkpoints (`plus/limits.md`).
 
 `ap.py stage final`. Three subagents, no contact between them, each answering a different question. The blind checker and the ADR agent go out **in one message**; the memory agent goes out when the blind checker has returned, because it needs the commands the checker proved:
 

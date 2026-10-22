@@ -122,10 +122,15 @@ def build(dst):
     pointer = {
         "0-preflight.md": "Load `get_usage` and take the first reading here, for the opening block — `plus/limits.md` "
                           "(in `skillDir`), read now and kept for the whole run.",
-        "5-subagents.md": "Every launch below is a checkpoint — the reading rides in the message before it (`plus/limits.md`).",
-        "5-repair.md": "A repair, a retry or a fresh restart is a launch — a checkpoint first (`plus/limits.md`).",
-        "6-review.md": "Every review launch is a checkpoint — the reading rides in the message before it (`plus/limits.md`).",
-        "8-final.md": "The blind checker and the Phase 8 agents are launches — a checkpoint first (`plus/limits.md`).",
+        "0-resume.md": "A resume skips preflight, so load `get_usage` and read `plus/limits.md` (in `skillDir`) here, "
+                       "kept for the rest of the run. And a ticket left in `review` with its commit in `HEAD` lost its "
+                       "point reviewer — most likely to a limit: relaunch that review (`ap.py ticket NN review`, the "
+                       "reviewer in the background) beside the first launch.",
+        "5-subagents.md": "Every launch below — a wave, and a point review in the background — is a checkpoint: "
+                          "the reading rides in the launch message itself (`plus/limits.md`).",
+        "5-repair.md": "A repair, a retry or a fresh restart is a launch — a checkpoint (`plus/limits.md`).",
+        "6-review.md": "Every review launch — a point review in the background too — is a checkpoint (`plus/limits.md`).",
+        "8-final.md": "The blind checker and the Phase 8 agents are launches — checkpoints (`plus/limits.md`).",
     }
     for name, text in pointer.items():
         patch(dst / "phases" / name, "лимиты: указатель", regex_once(
@@ -158,6 +163,11 @@ def build(dst):
         m = re.match(r"^([\w-]+):[ \t]+(.+)$", line)
         if m and m.group(2)[0] not in "\"'|>" and re.search(r": | #", m.group(2)):
             sys.exit("! SKILL.md: поле %s сломает YAML («: » или « #» без кавычек) — Plus не тронут" % m.group(1))
+
+    # Claude Code раскрывает @-упоминания в тексте скилла и прикладывает файл при каждом запуске
+    mentions = re.findall(r"(?<![\w`])@[\w./-]+\.\w+", skill.read_text(encoding="utf-8"))
+    if mentions:
+        skipped.append("SKILL.md: @-упоминания %s — Claude Code приложит эти файлы к каждому запуску" % ", ".join(sorted(set(mentions))))
 
 
 def main():

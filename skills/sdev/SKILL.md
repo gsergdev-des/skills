@@ -4,7 +4,7 @@ description: Builds an app, site, bot, or feature end-to-end from a dictated ide
 disable-model-invocation: true
 argument-hint: "[full|semi|interview|manual] [strict|deep] что нужно построить или путь к brief.md"
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
 ---
 
 # Autopilot Plus
@@ -107,7 +107,7 @@ Binding on every phase; the phases do not restate it.
 ├── dashboard.html   the human view; carries a snapshot of the state
 └── index.html       → dashboard.html
 
-AGENTS.md (+ CLAUDE.md → @AGENTS.md)   the project memory — or the user's own file, left untouched
+AGENTS.md (+ CLAUDE.md → AGENTS.md)    the project memory — or the user's own file, left untouched
 docs/architecture.md, docs/adr/        at T2+: how it is built, and why
 CONTEXT.md                             at T2+: the project's words — or the user's own, only added to
 docs/about.html                        the one-page explainer for a human (Plus)

@@ -6,10 +6,11 @@ Read this file in Phase 8, **when the blind checker, the memory agent and (at T2
 
 ## 1. Whose file it is
 
-- `docs/about.html` absent, or present with `<!-- autopilot-plus:about -->` near its top → it is ours: written whole, replacing the previous one. In an existing project the page describes **the whole project as it stands now**, not only this run's feature.
-- Present without the marker → the user's own page, never touched. The page goes to `.autopilot/<dir>/about.html` instead, and the report names that path.
+- `docs/about.html` absent → **written** from the template (§2). In an existing project the page describes **the whole project as it stands now**, not only this run's feature.
+- Present with `<!-- autopilot-plus:about -->` near its top → ours, and **updated, not rewritten** (§2a): a fresh page costs a read of the whole project; an update reads the page and what this run changed. A list of edits to a project that already has its page is the common case, and it is a T0 run.
+- Present without the marker → the user's own page, never touched. The page is written to `.autopilot/<dir>/about.html` instead (§2), and the report names that path.
 
-On a resume inside Phase 8: a page with the marker that passes §3 is kept; otherwise it is written again.
+On a resume inside Phase 8: a page with the marker that passes §3 and already carries this run's date is kept; otherwise §2 or §2a runs again.
 
 ## 2. The explainer agent
 
@@ -77,6 +78,49 @@ Its brief:
 > <целиком>
 >
 > Команды, которыми поднимали проект, и их результат:
+> <дословно>
+
+## 2a. Updating an existing page
+
+The same agent and model as §2; what it receives is narrower. The previous landing is `L=$(git log -1 --format=%H --grep='^Autopilot: сборка сдана$')` — this run's own final commit is not made yet. No such commit → §2, a full write.
+
+| Receives | Never receives |
+|---|---|
+| the page itself, by path | the whole repository — only the files the change list names, when a section needs them |
+| this run's `*-brief.md` files, by path | `spec.md`, `tickets/`, `.env`, the chat |
+| the blind checker's verdict, pasted whole, and its commands with their output | |
+| the change list, pasted: `git log --format='%s' $L..HEAD` and `git diff --stat $L..HEAD -- . ':!.autopilot'` | |
+| `manifest.md` by path — the same rows as in §2 | |
+
+Its brief:
+
+> Обнови страницу-пояснение `<путь>` после новой сборки. Это правка, а не новая
+> страница: меняй только то, чего коснулась сборка, остальное оставь слово в слово.
+>
+> Что изменилось — файлы брифа этой сборки, вердикт слепой приёмки и список
+> изменений ниже. Файлы из списка открывай, только если без них раздел не
+> поправить. Что теперь работает и что нет — только по вердикту.
+> В шапке (`.meta`): дата этой сборки и одна фраза «в этой сборке: …» —
+> отдельным `<span>`, если его ещё нет. Разделы, которые
+> сборка не изменила, не трогай, даже если хочется переформулировать.
+> Сборка ничего не изменила для читателя (внутренняя правка) — только дата
+> и фраза в шапке.
+>
+> Правила прежние: по-русски, простыми словами, на «ты»; без внутренних номеров
+> (R03, A01); секреты — только именами; ничего внешнего на странице;
+> не открывай `spec.md`, `tickets/` и `.env`; не вызывай скиллы и не запускай
+> своих агентов; пиши только в `<путь>`. Верни путь и одну строку: какие
+> разделы изменены.
+>
+> Дата сборки: <ГГГГ-ММ-ДД>.
+>
+> Вердикт слепой приёмки:
+> <целиком>
+>
+> Команды, которыми поднимали проект, и их результат:
+> <дословно>
+>
+> Список изменений:
 > <дословно>
 
 ## 3. Check it before it lands

@@ -1,5 +1,7 @@
 # Resuming an interrupted flight
 
+> **Plus — limits.** A resume skips preflight, so load `get_usage` and read `plus/limits.md` (in `skillDir`) here, kept for the rest of the run. And a ticket left in `review` with its commit in `HEAD` lost its point reviewer — most likely to a limit: relaunch that review (`ap.py ticket NN review`, the reviewer in the background) beside the first launch.
+
 Read only when `.autopilot/state.js` exists with `finishedAt: null` and no other window is carrying the run (`phases/0-preflight.md`). The files are the memory — do not re-read the dialogue, do not redo finished phases, do not re-ask answered questions.
 
 1. **Read, in this order:** the memory file (`memoryFile` in `state.js`), `state.js` itself (`dir`, `skillDir`, `mode`, `depth`, `tier`, the stages, the tickets), `manifest.md`, `interfaces.md`, every `*-brief.md` in `dir` oldest first, `## Дополнения` included, `carried.md` if it is there — and then **the file of the phase the active stage names**.
