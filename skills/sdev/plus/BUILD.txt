@@ -1,5 +1,5 @@
-Собрано из: ~/.agents/skills/autopilot
-Версия оригинала: 2.2.0
+Собрано из: /tmp/claude-0/-home-user/bbdc933e-09ca-5e99-83e0-dd320ffef6bb/scratchpad/up/skills/skills/autopilot
+Версия оригинала: 2.2.3
 
 Применено:
   + SKILL.md: имя навыка
