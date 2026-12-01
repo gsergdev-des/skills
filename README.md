@@ -23,15 +23,6 @@
 
 ### Установка
 
-Репозиторий приватный, поэтому на новом компьютере сначала один раз войди
-в GitHub через git — откроется окно входа:
-
-```bash
-git ls-remote https://github.com/gsergdev-des/skills
-```
-
-Потом сам скилл:
-
 ```bash
 npx skills add gsergdev-des/skills --skill sdev -g -y -a claude-code
 ```
